@@ -2,26 +2,29 @@
 
 This package contains the public-safe methods artifact for **The Jury**, a synthetic-respondent panel experiment that tested whether a calibrated LLM panel could reproduce Pew American Trends Panel Wave 158 response distributions.
 
-The headline result is narrow: probability-vector polling substantially mitigated one Bisbee et al. (2024) failure mode, within-cell variance compression, on 10 of 11 questions. The panel still failed overall validation because topic-specific marginal error remained, most clearly on vaccine uptake and astrology belief.
+The headline result is narrow: probability-vector polling reversed the within-cell variance compression Bisbee et al. (2024) identified, restoring the spread of sampled answers on 10 of 11 questions. Most of that restored spread is each juror's own hedging rather than disagreement between simulated respondents, so it does not show that the panel reproduces Pew's heterogeneity between people. The panel still failed validation because topic-specific topline error remained, most clearly on vaccine uptake and astrology belief, and non-modal answers are under-recovered (0.80 of Pew's share or below) on four questions, worst on astrology.
+
+Corrected November 2026 after a September 2026 metric audit; see [`CORRECTIONS.md`](CORRECTIONS.md).
 
 Canonical article: https://corman.io/writing/the-jury/
 Academic paper: deposit to SSRN and arXiv in progress.
 
 ## TL;DR
 
-I built a 1,000-juror synthetic respondent panel from ACS/PUMS records plus Pew/GSS/Census priors and benchmarked it against Pew ATP Wave 158. Probability-vector polling substantially reduced the Bisbee-style within-cell variance collapse that appeared under direct-choice polling, but the artifact still failed overall validation through topic-specific marginal error. The package is a methods artifact: useful for inspecting the pipeline and failure modes. It does not claim that synthetic respondents replace real surveys.
+I built a 1,000-juror synthetic respondent panel from ACS/PUMS records plus Pew/GSS/Census priors and benchmarked it against Pew ATP Wave 158. Probability-vector polling restored the within-cell spread of sampled answers that collapsed under direct-choice polling, mostly through per-juror hedging, but the artifact still failed validation through topic-specific topline error. The package is a methods artifact: useful for inspecting the pipeline and failure modes. It does not claim that synthetic respondents replace real surveys.
 
 ## What is included
 
 This methods package is the companion artifact to the canonical article and the academic paper; the writeup itself is not duplicated inside the repo. Citable contents:
 
-- `figures/` — seven article figures (`jury-fig-1-trial.png` through `jury-fig-6-trial.png`, plus `fig-7-grid-scatter.png`; SVG versions of figures 1-5 are included).
+- `figures/`: seven article figures (`jury-fig-1-trial.png` through `jury-fig-6-trial.png`, plus `fig-7-grid-scatter.png`; SVG versions of figures 1-5 are included). Figures 2, 6 and 7 have corrected versions (`jury-fig-2-trial-nov-2026-corrected`, `jury-fig-6-trial-nov-2026-corrected`, `fig-7-grid-scatter-nov-2026-corrected`, PNG and SVG) that supersede the originals; the originals are kept for reproduction.
 - `results/` — aggregate-only validation artifacts:
   - `validation_results.json`
   - `expected_distribution_diagnostics.json`
   - `marginal_shift_analysis.json`
   - `w158_crossmodel_canary_comparison.json`
-  - `regression_comparison.json` — per-(question, option) coefficient comparison Pew vs synth (primary, secondary, sensitivity)
+  - `regression_comparison.json`: per-(question, option) coefficient comparison Pew vs synth (primary, secondary, sensitivity)
+  - These are the original outputs, retained so the original calculations replay exactly. The minority-recovery and Wasserstein values in `validation_results.json` are not interpreted, and `regression_comparison.json` uses the original age, education and party labels; corrected figures are in `CORRECTIONS.md`.
 - `docs/` — methodology notes, literature positioning, provenance schema, Stage B results, and a sanitized chronology.
 - `code/` — reference pipeline code for inspection and adaptation.
 - `examples/` — tiny illustrative prior/config examples only. These are not real priors.
@@ -72,8 +75,10 @@ The original W158 run used Pew-canonical option order. The package recommends `-
 This work shows:
 
 - Direct-choice synthetic polling reproduced a known failure class: center-mass concentration and minority-option suppression.
-- Probability-vector polling recovered within-cell entropy for most W158 questions.
-- The remaining error was not broad variance collapse. It was topic-specific marginal bias.
+- Probability-vector polling recovered the within-cell spread of sampled answers for most W158 questions. Between-juror information is 4.9-19.4% of expected-distribution entropy by question, so most of that spread is per-juror hedging.
+- The remaining error was not broad variance collapse. It was topic-specific topline bias (expected-distribution TVD 0.018-0.161, worst on Q8 vaccine).
+- Non-modal answers fall to 0.80 of Pew's share or below on four questions (Q9 0.53, Q4 0.73, Q1 0.74, Q3 0.80). Astrology believers come back at 0.53 of Pew's rate, and below 0.72 of it in every measured top-level demographic cell.
+- Regression coefficients agree with Pew in direction (sign agreement 85%, median per-question r 0.90) but not in magnitude (44% CI overlap, median standardized gap 2.20); the primary analysis lands in its registered failure band.
 - Opus 4.5 left the main W158 errors largely intact. Option order mattered enough that future runs should randomize option presentation per respondent.
 
 Replacement remains unproven. The package shows where one pipeline succeeds, where it fails, and how to measure the difference.

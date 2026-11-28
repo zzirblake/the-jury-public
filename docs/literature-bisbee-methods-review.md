@@ -13,11 +13,13 @@ This note answers two questions for The Jury's Stage B W158 artifact:
 1. Has anyone else published results similar to what the W158 run surfaced?
 2. What exactly did Bisbee et al. (2024) do, and which parts of their critique does The Jury replicate, address, or still need to test?
 
-Short answer: the direct-choice canaries reproduced the known failure class in the literature: synthetic respondents can look plausible while underrepresenting tails, minorities, and within-cell spread. The probability-vector W158 run is different. It is best understood as an application of the newer "distribution expression" insight from Meister, Guestrin, and Hashimoto (2025): LLMs often describe a human opinion distribution better than they sample from it. The Jury's v3 protocol asks the model to verbalize option probabilities and samples externally. That substantially mitigated within-cell entropy compression on 10 of 11 W158 questions, while leaving a different failure mode: topic-specific marginal directional bias.
+Short answer: the direct-choice canaries reproduced the known failure class in the literature: synthetic respondents can look plausible while underrepresenting tails, minorities, and within-cell spread. The probability-vector W158 run is different. It is best understood as an application of the newer "distribution expression" insight from Meister, Guestrin, and Hashimoto (2025): LLMs often describe a human opinion distribution better than they sample from it. The Jury's v3 protocol asks the model to verbalize option probabilities and samples externally. That restored the within-cell spread of sampled answers on 10 of 11 W158 questions, mostly through per-juror hedging rather than differences between simulated respondents, while leaving a different failure mode: topic-specific marginal directional bias.
 
 The careful claim is:
 
-> The Jury supports a narrow mitigation claim: in a calibrated PUMS/Pew/GSS-grounded panel, probability-vector polling substantially mitigated within-cell variance compression on 10 of 11 Pew W158 questions. The run still failed overall validation through topic-specific marginal directional error, especially on vaccine uptake and astrology belief.
+> The Jury supports a narrow mitigation claim: in a calibrated PUMS/Pew/GSS-grounded panel, probability-vector polling restored the within-cell spread of sampled answers on 10 of 11 Pew W158 questions. Most of that spread is each juror's own uncertainty (between-juror information is 4.9-19.4% of expected-distribution entropy), so it does not show that the panel reproduces Pew's heterogeneity between people. The run still failed validation through topic-specific marginal directional error, especially on vaccine uptake and astrology belief, and astrology believers are under-recovered within every measured demographic cell.
+
+This note was corrected in November 2026 for the September 2026 metric audit; see [`../CORRECTIONS.md`](../CORRECTIONS.md).
 
 Publication-status note: the main article claim rests on W158 results plus peer-reviewed or proceedings sources where possible (Bisbee 2024; Argyle 2023; Santurkar 2023; Hwang 2023; Meister 2025). Several 2025/2026 items below are preprints or submissions. They are useful context for framing and future work; they should not be treated as settled empirical authority.
 
@@ -241,14 +243,14 @@ The W158 v3 marginal failures resemble newer literature more than the original B
 
 The Jury's Q5/Q2/Q6 results are close; Q8/Q9/Q7/Q11 carry the error. That looks like question-specific model prior / missing latent-trait structure.
 
-### Potentially distinctive: probvec restores within-cell entropy while marginals still drift
+### Potentially distinctive: probvec restores within-cell entropy of sampled answers while marginals still drift
 
 I did not find a close published replication of exactly this result:
 
 - n=1,000 calibrated synthetic panel
 - 11-question Pew benchmark
 - direct-choice canary showing variance collapse
-- probability-vector polling recovering within-cell entropy on 10/11 questions
+- probability-vector polling recovering within-cell entropy on 10/11 questions, of sampled answers, mostly per-juror hedging
 - residual failure shifting to marginal directional bias
 
 The closest methodological precedent is Meister et al. 2025. Their result predicts The Jury's observed improvement: asking the model to verbalize a distribution, then sampling externally, can outperform direct sample generation. The Jury's contribution would be an applied survey-replication case study of that principle.
@@ -263,13 +265,13 @@ The closest methodological precedent is Meister et al. 2025. Their result predic
 | Prompt object | "You are..." persona answering feeling thermometers | Expanded narrative + structured traits; field-date-aware poll prompt |
 | Response primitive | Direct numeric score, 0-100 | Probability vector over exact Pew options, external deterministic sampling |
 | Repeated samples | 30 synthetic draws per ANES respondent | One probability vector per juror-question; sampled once, expected distribution retained |
-| Validation focus | Means, variances, subgroup means, regression coefficients, prompt/time sensitivity | Coverage, weighted per-cell Wasserstein, entropy ratio, minority recovery, marginal sigma, expected-distribution diagnostics, option-order canary |
-| Primary failure found | Good means, low variance, distorted coefficients, prompt/model instability | Coverage passed; within-cell entropy mostly recovered; marginal directional bias remains |
+| Validation focus | Means, variances, subgroup means, regression coefficients, prompt/time sensitivity | Coverage, entropy ratio, marginal sigma, expected-distribution diagnostics, option-order canary; per-cell Wasserstein and the original minority-recovery rate were computed but are withdrawn from interpretation (c1) |
+| Primary failure found | Good means, low variance, distorted coefficients, prompt/model instability | Coverage passed; within-cell spread of sampled answers mostly recovered, largely as per-juror hedging; marginal directional bias remains; Q9 minority under-recovered |
 | Reproducibility response | Identifies closed-model update risk | Records model IDs, output dirs, preflight, failure gates, prompt protocol, probability vectors; still vulnerable to future model drift |
 
 ## What The Jury Has Accounted For
 
-1. **Variance compression is measured directly.** Bisbee warns that means can look good while dispersion fails. The Jury's validation harness makes entropy ratio and minority recovery first-class metrics.
+1. **Variance compression is measured directly.** Bisbee warns that means can look good while dispersion fails. The Jury's validation harness makes entropy ratio and minority recovery first-class metrics. The original harness had two blind spots that the corrected analysis closes: the entropy ratio counts per-juror hedging as spread, so an entropy decomposition now separates within-juror uncertainty from between-juror differences; and the original minority-recovery rate always counted the modal option and could not detect erasure, so it is replaced by a per-option measure (c1).
 
 2. **Direct-choice polling was not accepted as the final primitive.** The canary failure was treated as evidence, not swept away. The protocol changed from direct choice to probability-vector polling.
 
@@ -283,7 +285,7 @@ The closest methodological precedent is Meister et al. 2025. Their result predic
 
 ## What The Jury Has Not Yet Accounted For
 
-1. **Regression coefficient equivalence.** Bisbee's strongest social-science critique is not only low variance; it is that regression coefficients and substantive relationships differ. The Jury currently reports cell metrics, but not a Bisbee-style regression-coefficient comparison on W158. Add this before making broad claims.
+1. **Regression coefficient equivalence.** Bisbee's strongest social-science critique is not only low variance; it is that regression coefficients and substantive relationships differ. The Jury currently reports cell metrics, but not a Bisbee-style regression-coefficient comparison on W158. Add this before making broad claims. (Since run under `regression-coefficient-plan.md`: coefficients agree in direction but not magnitude, and the primary analysis lands in its failure band; corrected figures in `../CORRECTIONS.md`, C6.)
 
 2. **Prompt specification curve.** The project has v1/v2/v3 canaries plus a 2x2 model/order canary, but it still lacks a full specification curve. The Crainic et al. 2026 framing means the probvec protocol should be documented as a locked analytic choice and, ideally, tested against a broader grid.
 
@@ -302,10 +304,10 @@ The closest methodological precedent is Meister et al. 2025. Their result predic
 Safe:
 
 - The W158 direct-choice canary reproduced the known synthetic-respondent failure mode: center-mass concentration and endpoint/minority suppression.
-- Probability-vector polling substantially mitigated within-cell entropy compression on 10 of 11 W158 questions.
-- The W158 n=1,000 artifact did not pass overall validation because marginal error thresholds failed on all questions.
+- Probability-vector polling restored the within-cell spread of sampled answers on 10 of 11 W158 questions; most of that spread is per-juror hedging.
+- The W158 n=1,000 artifact did not pass overall validation; its marginal-error test overstates failure (c1), but topline miscalibration is real (TVD 0.018-0.161).
 - The residual failure mode in W158 is better described as topic-specific marginal directional bias than broad Bisbee-style variance collapse.
-- Q9 astrology remains a hard failure case where within-cell compression persisted.
+- Q9 astrology remains a hard failure case where within-cell compression persisted; believers are recovered at 0.53 of Pew's rate overall and below 0.72 of it in every measured top-level demographic cell.
 - The result is consistent with newer distributional-alignment work showing LLMs can describe distributions better than they sample from them.
 
 Unsafe:
@@ -315,10 +317,12 @@ Unsafe:
 - "The panel is validated."
 - "The model reproduces public opinion."
 - "Probvec fixes LLM survey bias."
+- "The panel reproduces Pew's heterogeneity between people."
+- "Minority positions are recovered."
 
 Better phrasing:
 
-> In a Pew W158 benchmark, direct categorical polling reproduced the variance-collapse failure identified by Bisbee et al. Probability-vector polling, which asks the LLM to express option probabilities and samples externally, substantially mitigated that failure across 10 of 11 questions. The run still failed overall validation because topic-specific marginal shifts remained, especially on vaccine uptake, school closures, astrology, and police confidence.
+> In a Pew W158 benchmark, direct categorical polling reproduced the variance-collapse failure identified by Bisbee et al. Probability-vector polling, which asks the LLM to express option probabilities and samples externally, restored the spread of sampled answers across 10 of 11 questions, though mostly through each juror's own hedging rather than differences between simulated respondents. The run still failed validation because topic-specific marginal shifts remained, especially on vaccine uptake, school closures, astrology, and police confidence.
 
 ## Documentation Guardrails
 

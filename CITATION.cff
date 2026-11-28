@@ -10,7 +10,7 @@ authors:
   - family-names: "Corman"
     given-names: "Blake"
     orcid: "https://orcid.org/0009-0007-7656-0695"
-abstract: "A public-safe methods package for a 1,000-juror synthetic respondent panel benchmarked against Pew American Trends Panel Wave 158. The artifact shows that probability-vector polling substantially mitigates within-cell variance compression on 10 of 11 questions while overall validation still fails through topic-specific marginal error."
+abstract: "A public-safe methods package for a 1,000-juror synthetic respondent panel benchmarked against Pew American Trends Panel Wave 158. The artifact shows that probability-vector polling reverses within-cell variance compression on 10 of 11 questions by restoring the spread of sampled answers, mostly through per-juror hedging rather than differences between simulated respondents, while validation still fails through topic-specific topline error and non-modal answers are under-recovered (0.80 of Pew's share or below) on four questions, worst on astrology belief. Corrected November 2026 after a September 2026 metric audit (CORRECTIONS.md)."
 keywords:
   - synthetic respondents
   - survey methodology

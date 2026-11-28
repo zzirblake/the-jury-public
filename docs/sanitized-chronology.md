@@ -34,7 +34,7 @@ The first direct-choice canary reproduced center-mass concentration and endpoint
 
 ## 7. Stage B W158
 
-The final Stage B run used 1,000 synthetic jurors and 11 W158 questions. Coverage passed on all questions. Entropy and minority-recovery metrics largely passed, but marginal-error thresholds failed on every question. This changed the project interpretation: the pipeline did not broadly collapse within-cell variance, but it retained topic-specific marginal directional bias.
+The final Stage B run used 1,000 synthetic jurors and 11 W158 questions. Coverage passed on all questions. The entropy metric largely passed, but marginal-error thresholds failed on every question. This changed the project interpretation: the pipeline did not broadly collapse the within-cell spread of sampled answers, but it retained topic-specific marginal directional bias. The September 2026 audit qualified this reading: most of the restored spread is per-juror hedging rather than differences between jurors; the original minority-recovery metric, which also passed, could not detect erasure and is withdrawn (a per-option measure finds astrology believers under-recovered in every measured cell); and the sigma test overstates the marginal failures, though the topline miscalibration is real. See [`../CORRECTIONS.md`](../CORRECTIONS.md).
 
 ## 8. Marginal-shift analysis
 
@@ -46,5 +46,5 @@ A four-arm canary tested Sonnet vs Opus and canonical vs reversed option order. 
 
 ## 10. Current public conclusion
 
-The project is best presented as a methods artifact. Probability-vector polling mitigates one important synthetic-respondent failure mode, but the remaining topic-specific marginal bias is still large enough that synthetic panels should augment real surveys.
+The project is best presented as a methods artifact. Probability-vector polling counters one important synthetic-respondent failure mode by restoring the spread of sampled answers, though mostly through per-juror hedging; the remaining topic-specific marginal bias and minority under-recovery are still large enough that synthetic panels should augment real surveys.
 

@@ -11,7 +11,7 @@
       "orcid": "0009-0007-7656-0695"
     }
   ],
-  "description": "A public-safe methods package for a 1,000-juror synthetic respondent panel benchmarked against Pew American Trends Panel Wave 158. The artifact documents that probability-vector polling substantially mitigates within-cell variance compression on 10 of 11 questions, while overall validation still fails through topic-specific marginal error (most clearly COVID-19 vaccine refusal and astrology belief). Code is licensed MIT (LICENSE-CODE); documentation and figures are licensed CC-BY-4.0 (LICENSE-DOCS). Raw survey and synthetic row-level data are not redistributed; see DATA_NOT_INCLUDED.md for the reconstruction path.",
+  "description": "A public-safe methods package for a 1,000-juror synthetic respondent panel benchmarked against Pew American Trends Panel Wave 158. The artifact documents that probability-vector polling reverses within-cell variance compression on 10 of 11 questions by restoring the spread of sampled answers, mostly through per-juror hedging rather than differences between simulated respondents, while validation still fails through topic-specific topline error (most clearly COVID-19 vaccine refusal and astrology belief) and non-modal answers are under-recovered (0.80 of Pew's share or below) on four questions, worst on astrology belief. Corrected November 2026 after a September 2026 metric audit; see CORRECTIONS.md. Code is licensed MIT (LICENSE-CODE); documentation and figures are licensed CC-BY-4.0 (LICENSE-DOCS). Raw survey and synthetic row-level data are not redistributed; see DATA_NOT_INCLUDED.md for the reconstruction path.",
   "keywords": [
     "synthetic respondents",
     "survey methodology",

@@ -14,7 +14,9 @@ superseded_in_part: §6 Q5 + Q11 diagnoses — see w158-crossmodel-canary-result
 
 # W158 Marginal-Shift Analysis
 
-Local-compute diagnostic on the Stage B W158 v1 output. No API spend. Asks: given that thresholds failed on all 11 questions via marginal-error sigma (not within-cell entropy or minority recovery), where is the marginal directional bias coming from, and what experiment would discriminate between competing causes?
+Local-compute diagnostic on the Stage B W158 v1 output. No API spend. Asks: given that thresholds failed on all 11 questions via marginal-error sigma (not within-cell entropy), where is the marginal directional bias coming from, and what experiment would discriminate between competing causes?
+
+Correction (c1, see [`../CORRECTIONS.md`](../CORRECTIONS.md)): the sigma used the raw Pew n and ignored the synthetic side's sampling variance, so its pass rates overstate failure and are not calibrated tests. The topline miscalibration this document diagnoses is real on the expected distributions (TVD 0.018-0.161, macro 0.091). The original minority-recovery metric is withdrawn, so it is not cited here as passing.
 
 ## Method
 
@@ -90,7 +92,7 @@ Clean directional swap. "Probably not" → "Already received" within ~0.5pp on t
 | **Yes, believe in** | **27.3%** | **14.6%** | **-12.7** |
 | No, don't believe | 72.7% | 85.4% | +12.7 |
 
-Binary minority suppression. Direction matches the Bisbee 2024 critique exactly: a Pew minority position (~27%) gets compressed toward zero by stereotyped attribution.
+Binary minority suppression. Direction matches the Bisbee 2024 critique exactly: a Pew minority position (~27%) is under-attributed to about half that rate (14.6% expected) by stereotyped attribution.
 
 **Q11 police (max 10.9pp):**
 
@@ -126,6 +128,8 @@ For each of the four worst questions, the five worst single-axis cells on `max_a
 | education=SomeCollege/AA | 225 | 20.1 |
 | age=45-64 | 296 | 19.6 |
 | race=Asian/Other | 113 | 19.6 |
+
+Age cells in this document use the original 30-44 / 45-64 cut, and education=HS includes jurors with under one year of college or twelfth grade and no diploma. Pew's age bands are 30-49 and 50-64; recut there, the Q8 "already received" and Q9 "believe" age-cell errors move by at most 1.5 pp and no reading below reverses. Q11 age cells were not recomputed (c1, C4 and C5).
 
 **Q9 astrology**
 
@@ -284,7 +288,7 @@ For each worst question, classify the dominant failure cause (with secondary cau
 
 | Check | Status | Notes |
 |---|---|---|
-| Cell-level entropy ratio + minority recovery + Wasserstein with bootstrap CIs | **DONE** | `validation_results.json` per cell with 1000-iter bootstrap 90% CI; weighted by calibrated analysis weights |
+| Cell-level entropy ratio + minority recovery + Wasserstein with bootstrap CIs | **DONE** | `validation_results.json` per cell with 1000-iter bootstrap 90% CI; weighted by calibrated analysis weights. Minority recovery and Wasserstein are withdrawn from interpretation (c1); the entropy ratio counts per-juror hedging as spread |
 | Topline expected vs sampled vs Pew per option | **DONE** | `expected_distribution_diagnostics.json` (Stage B output) + this analysis (separates sampling noise) |
 | Per-validation-cell expected-vs-Pew (not only topline) | **DONE in this analysis** | `marginal_shift_analysis.json`; promote to `src/expected_dist.py` for future runs |
 | Coverage rule on validation cells | **DONE** | 80% top-level / 50% interaction; passed all 11 questions at n=1000 |
